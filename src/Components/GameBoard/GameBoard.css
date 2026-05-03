@@ -1,0 +1,12 @@
+.GameBoard {
+  display: grid;
+  grid-template-columns: repeat(6, 60px);
+  justify-content: center;
+  gap: 6px;
+  margin: 20px auto;
+  padding: 10px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid #d4af37;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+}
