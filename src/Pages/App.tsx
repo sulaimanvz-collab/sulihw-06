@@ -21,6 +21,49 @@ const createCells = (): CellType[] => {
   return cells;
 };
 
+const App = () => {
+  const [cells, setCells] = useState<CellType[]>(createCells());
+  const [attempts, setAttempts] = useState<number>(0);
+  const [gameOver, setGameOver] = useState<boolean>(false);
 
+  const handleCellClick = (index: number) => {
+    if (cells[index].clicked || gameOver) {
+      return;
+    }
+
+    const updatedCells = [...cells];
+    updatedCells[index] = {
+      ...updatedCells[index],
+      clicked: true,
+    };
+
+    setCells(updatedCells);
+    setAttempts((prev) => prev + 1);
+
+    if (updatedCells[index].hasItem) {
+      setGameOver(true);
+    }
+  };
+
+  const resetGame = () => {
+    setCells(createCells());
+    setAttempts(0);
+    setGameOver(false);
+  };
+
+  return (
+    <div className="App">
+      <h1>Найди денюжку</h1>
+      <Counter attempts={attempts} />
+      {gameOver ? <h2>Денюжка найдена!</h2> : null}
+      <GameBoard
+        cells={cells}
+        onCellClick={handleCellClick}
+        gameOver={gameOver}
+      />
+      <ResetForm onReset={resetGame} />
+    </div>
+  );
+};
 
 export default App;
